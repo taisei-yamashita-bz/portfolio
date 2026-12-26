@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>山下 大成 ｜ ポートフォリオ</title>
+<meta name="description" content="「なぜ必要か」を考え、設計から品質を作り込むエンジニア、山下大成のポートフォリオです。Spring Boot 新人研修の教材サンプルと、Java／Spring Bootで開発したアプリを掲載しています。">
+<style>
+:root{color-scheme:light;--ink:#1f2a36;--sub:#55616e;--line:#d9dfe5;--navy:#143864;--sky:#e4ecf5;--green:#004526;--mint:#e1ece5;--main:var(--navy);--h3:22px;--h4:18px;--small:15px;--gap:clamp(40px,5vw,64px);--side:max(24px,6vw,calc((100% - 1120px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.95 "Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}h1,h2,h3{line-height:1.4;text-wrap:balance;word-break:auto-phrase;font-feature-settings:"palt";letter-spacing:.03em}
+ul,ol{list-style:none;padding:0}img{display:block;width:100%;height:auto}
+h2{font-size:clamp(28px,3.2vw,40px);color:var(--main)}h3{font-size:var(--h3)}
+a{color:inherit;text-underline-offset:6px}a:focus-visible{outline:3px solid #d08a1e;outline-offset:4px}
+.band{padding:clamp(80px,10vw,144px) var(--side)}.in{max-width:1120px;margin:auto}
+.lead{margin-top:20px;font-size:18px}@media(min-width:761px){.lead,header p,.first p{word-break:auto-phrase}}
+nav{display:flex;flex-wrap:wrap;gap:0 32px;align-items:center;padding:20px var(--side)}
+nav b{margin-right:auto;font-size:var(--h4);line-height:44px;color:var(--navy)}
+nav a{text-decoration:none;font-size:var(--small);line-height:44px}nav a:hover{text-decoration:underline}
+.hero{padding:clamp(48px,7vw,104px) var(--side) clamp(56px,7vw,104px)}
+h1{font-size:clamp(27px,5.4vw,76px);line-height:1.35;color:var(--navy);letter-spacing:.02em}h1 span{display:inline-block}
+.hero p{margin-top:28px;font-size:18px;color:var(--sub)}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split a{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);height:clamp(420px,42vw,600px);overflow:hidden;padding:clamp(36px,4.4vw,64px) max(24px,6vw,calc(100% - 560px)) 0;background:var(--navy);color:#fff;text-decoration:none}
+.split a+a{background:var(--green);padding-left:clamp(32px,5vw,72px)}
+.split a:first-child{padding-right:clamp(32px,5vw,72px)}
+.split strong{display:block;font-size:clamp(34px,4.4vw,60px);line-height:1.3;letter-spacing:.04em}
+.split span{display:block;margin-top:8px;font-size:var(--h4)}
+.split img{flex:1;min-height:0;object-fit:cover;object-position:top;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.split a:first-child img{object-fit:contain;background:#f7f6f2}.split a:hover img{transform:translateY(-14px)}
+.split a:focus-visible{outline-offset:-8px}
+#materials{background:var(--sky)}
+.part{font-size:clamp(38px,6vw,76px);line-height:1.2}
+.set{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:repeat(3,1fr);gap:20px;margin-top:var(--gap)}
+.set li:first-child{grid-row:1/-1}
+.set a{display:grid;grid-template-columns:40% 1fr;height:100%;background:#fff;text-decoration:none}
+.set img{height:100%;object-fit:cover;object-position:top left}
+.set div{display:flex;flex-direction:column;padding:20px 24px}
+.set h3{font-size:var(--h4)}.set p{margin:4px 0 12px;font-size:var(--small);line-height:1.75;color:var(--sub)}
+.set span{margin-top:auto;font-size:var(--small);font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.set a:hover span{text-decoration-thickness:3px}
+.set li:first-child a{display:flex;flex-direction:column}.set li:first-child img{height:auto;flex:1;aspect-ratio:16/10;object-fit:contain;background:#f7f6f2}.set li:first-child div{padding:28px 32px 32px}.set li:first-child h3{font-size:26px}.set li:first-child p{font-size:17px}
+.stat{margin-top:32px;font-size:var(--small);color:var(--sub)}
+.eg{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;margin-top:var(--gap)}
+.board{background:var(--navy);color:#fff;padding:clamp(20px,3.4vw,44px)}.board .ttl{word-break:auto-phrase;font-size:var(--h3);font-weight:700;line-height:1.5}
+.two{display:grid;gap:16px;margin-top:28px}.two>div{background:#0d2747;padding:20px 24px}
+.two code{font:700 var(--small)/1.6 Consolas,Menlo,monospace;color:#b4cdf0;overflow-wrap:anywhere}.two p{font-size:var(--small);color:#d2e0f3}.two b{display:block;margin-top:6px;font-size:var(--h4)}.two b::before{content:"直す場所：";font-size:var(--small);font-weight:400;color:#d2e0f3}
+.ask p{margin-top:10px;color:var(--sub)}.ask li+li{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+#teaching{padding-top:0}
+.big{margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,1fr);gap:48px clamp(32px,4vw,56px)}
+.big li{padding-top:20px;border-top:1px solid var(--line)}.big p{margin-top:10px;color:var(--sub)}
+.big .first{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:0 0 24px;border:0}.big .first h3{color:var(--navy);font-size:clamp(28px,3.8vw,46px)}.big .first p{margin:0}
+#app{--main:#fff;background:var(--green);color:#fff;padding-bottom:0}
+.app{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(40px,6vw,88px);align-items:start}
+.app .lead{margin-top:28px}
+.app dl{margin-top:36px}.app dt{font-weight:700}.app dd{color:#cfe2d7;font-size:var(--small);line-height:1.8}.app dd+dt{margin-top:16px}
+.btn{display:inline-block;margin-top:36px;background:#fff;color:var(--green);font-weight:700;padding:10px 28px;text-decoration:none}.btn:hover{text-decoration:underline}
+.app>div{padding-bottom:clamp(48px,5vw,72px)}.shot{align-self:end;margin-bottom:-120px;box-shadow:0 24px 60px rgba(0,30,16,.35)}.shot a{display:block}
+#points{--main:var(--green);background:var(--mint);padding-top:calc(120px + clamp(56px,6vw,88px));padding-bottom:clamp(72px,8vw,112px)}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(32px,4vw,56px)}
+.pts h3{color:var(--green)}.pts p{margin-top:12px;color:#48584f}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);margin-top:var(--gap)}
+.ai li{padding:16px 0;border-bottom:1px solid var(--line)}.ai h3{padding-bottom:16px;border-bottom:2px solid var(--navy)}.ai .it h3{border-color:#a9b2bb}.ai .it{color:var(--sub)}
+.dev{margin-top:clamp(56px,7vw,88px)}.dev p{margin-top:10px;color:var(--sub)}
+.dev dl{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(40px,7vw,96px);margin-top:40px}.dev dt{font-weight:700;font-size:var(--h4)}.dev dd{margin-top:10px;color:var(--sub)}
+#profile{background:#f3f5f7}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);margin-top:40px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{font-size:var(--h3);font-weight:700;line-height:1.45}.facts dt{margin-top:10px;color:var(--sub)}
+.sub{margin-top:clamp(72px,9vw,112px)}
+.rows{margin-top:40px}.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px 40px;padding:28px 0;border-top:1px solid var(--line)}.rows h3{font-size:var(--h4)}.rows p{color:var(--sub)}
+footer{background:var(--navy);color:#dbe7f3;padding:56px var(--side)}footer a{color:#fff;display:inline-block;margin-top:10px}
+@media(max-width:960px){.set{grid-template-columns:1fr;grid-template-rows:none}.set li:first-child{grid-row:auto}.app{grid-template-columns:1fr}.app>div{padding-bottom:0}.pts,.big{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.lead br{display:none}body{font-size:16px}nav{gap:0 20px}nav b{width:100%}.eg,.big,.big .first,.ai,.dev dl,.facts,.rows li,.pts{grid-template-columns:minmax(0,1fr)}.rows li{padding:24px 0}
+.split{grid-template-columns:1fr}.split a,.split a+a,.split a:first-child{height:330px;gap:28px;padding:32px 24px 0}.set div,.set li:first-child div{padding:16px 18px 20px}.set li:first-child h3{font-size:var(--h3)}.shot{margin-bottom:-64px}#points{padding-top:calc(64px + 56px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.split img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="ページ内の移動"><b>山下 大成</b><a href="#materials">教材</a><a href="#teaching">指導</a><a href="#app">アプリ</a><a href="#ai">AI</a><a href="#profile">経歴</a></nav>
+  <div class="hero">
+  <h1><span>「なぜ必要か」を考え、</span><br><span>設計から品質を作り込み、</span><br><span>人に伝える。</span></h1>
+  <p>職業訓練校の主任講師を経て、主に開発チームのリーダーと自社Webサイトの開発を担当してきました。</p>
+  </div>
+  <div class="split">
+    <a href="#materials"><div><strong>教える</strong><span>Spring Boot研修の教材と、指導の考え方</span></div><img src="images/thumb-slides.webp" width="960" height="600" alt=""></a>
+    <a href="#app"><div><strong>作る</strong><span>Java／Spring Bootで開発したアプリ</span></div><img src="images/app-detail.webp" width="943" height="1001" alt=""></a>
+  </div>
+</header>
+<main>
+<section class="band" id="materials"><div class="in">
+  <h2 class="part">教材サンプル</h2>
+  <p class="lead">新入社員がWebアプリをチームで開発できるようになるまでを想定した、Spring Boot を使った架空の研修教材です。</p>
+  <ul class="set">
+    <li><a href="materials/week4-slides.pdf"><img src="images/thumb-slides.webp" width="960" height="600" alt=""><div><h3>第4週 講義スライド</h3><p>Spring Bootを初めて学ぶ週のスライド</p><span>PDFを開く（18枚）</span></div></a></li>
+    <li><a href="materials/week4-handson.pdf"><img src="images/thumb-handson.webp" width="960" height="600" alt=""><div><h3>第4週 ハンズオン手順書</h3><p>スライドと対になる手順書<br>演習の解答と講師が確認するメモ付き</p><span>PDFを開く（33ページ）</span></div></a></li>
+    <li><a href="materials/training-calendar.html"><img src="images/thumb-calendar.webp" width="960" height="600" alt=""><div><h3>研修カレンダー</h3><p>13週（65日分）のテーマの一覧<br>開始日と休日を変えて、日程を計算できます</p><span>カレンダーを動かす</span></div></a></li>
+    <li><a href="materials/training-design.pdf"><img src="images/thumb-design.webp" width="960" height="600" alt=""><div><h3>教材設計書</h3><p>到達目標、技術スタックの選定理由、進度差への対応などをまとめた資料</p><span>PDFを開く（2ページ）</span></div></a></li>
+  </ul>
+  <p class="stat">第1〜4週の教材を作成済みです。第5週以降は計画の段階です。</p>
+</div></section>
+
+<section class="band" id="lesson"><div class="in">
+  <h2>問いを重ね、本質へ</h2>
+  <p class="lead">オブジェクト指向を題材にした、授業の一例です。<br>用語の説明だけで終わらせず、「そもそも設計とは」まで問いを広げます。</p>
+  <div class="eg">
+  <figure class="board">
+    <p class="ttl">残高のルールが変わったら、<br>直す場所はいくつ？</p>
+    <div class="two">
+      <div><code>account.balance -= 100;</code><p>残高の確認は、使う側がそれぞれ書く</p><b>使う箇所すべて</b></div>
+      <div><code>account.withdraw(100);</code><p>残高の確認は、口座のクラスが行う</p><b>1か所だけ</b></div>
+    </div>
+  </figure>
+  <ol class="ask">
+    <li><h3>結局、オブジェクト指向ってなんだろう？</h3><p>継承やポリモーフィズムの意味を覚えるだけでなく、「何のためにあるのか」を考えてもらいます。</p></li>
+    <li><h3>そもそも、設計ってなんだろう？</h3><p>2つのコードを見比べ、変更に備えて役割の分け方を決めることが設計だと気づいてもらいます。</p></li>
+    <li><h3>では、何のために使う？</h3><p>オブジェクト指向は目的ではなく、変更に強い設計をするための手段の一つだと掴んでもらいます。</p></li>
+  </ol>
+  </div>
+</div></section>
+
+<section class="band" id="teaching"><div class="in">
+  <h2>指導で大切にしていること</h2>
+  <p class="lead">知識は、好奇心のうえに実るものだと考えています。<br>だからこそ、楽しく、やりごたえのある授業を目指しています。</p>
+  <ul class="big">
+    <li class="first"><h3>「なぜそうなるのか」を考えてもらう</h3><p>本質がわからなければ、次の学びにつながりません。<br>答えを教えるだけでなく問いかけ、受講者自身に理由を考えてもらいます。</p></li>
+    <li><h3>困る場面を先に見せる</h3><p>カプセル化なら、不正な値が入ってしまうコードを先に見せてから、防ぐ方法を教えます。</p></li>
+    <li><h3>あえて、実践に近い技術を選ぶ</h3><p>難しくても、現場に近い技術を題材にします。難しいからこそ、できたときの手応えがあります。</p></li>
+    <li><h3>難易度の順に積み上げる</h3><p>実装する機能を難易度の順に並べ、初学者が段階的に理解できるようにします。</p></li>
+    <li><h3>設計してから作る</h3><p>すぐにコードを書き始めず、全体を見渡して設計を固めてから実装する流れを徹底します。</p></li>
+    <li><h3>つまずきを早く見つける</h3><p>定期テストの結果を受講者ごとに記録し、つまずいている箇所を早めに把握します。</p></li>
+    <li><h3>一人ひとりに合わせて支える</h3><p>理解しやすい説明の細かさは、人によって異なります。説明の粒度や課題の難易度を調整し、個別に支えます。</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="app"><div class="in app">
+  <div>
+    <h2 class="part">開発アプリ</h2>
+    <p class="lead">設計書のレビューで出た指摘を、登録から対応、確認、完了まで追うWebアプリです。品質保証の業務で指摘を確認してきた経験から、「誰が、いつ、何を判断したか」を追えることを重視しました。</p>
+    <dl>
+      <dt>技術</dt><dd>Java 25、Spring Boot 4.1、Spring Security、Thymeleaf、MyBatis、MySQL、GitHub Actions</dd>
+      <dt>分担</dt><dd>要件の決定、AIの提案を採用するかの判断、動作確認は自分で行い、設計書・コード・テストの下書きはAIに任せました。</dd>
+    </dl>
+    <a class="btn" href="https://github.com/taisei-yamashita-bz/review-tracker#readme">GitHubで設計書とコードを見る</a>
+  </div>
+  <figure class="shot"><a href="images/app-detail.webp"><img src="images/app-detail.webp" width="943" height="1001" alt="指摘詳細の画面。登録から差し戻し、再対応、承認までの履歴が並んでいる。データは架空のもの（押すと拡大）"></a></figure>
+</div></section>
+<section class="band" id="points" aria-label="開発アプリの見どころ"><div class="in">
+  <ul class="pts">
+    <li><h3>自分で直した指摘を、自分で「完了」にできない</h3><p>完了にできるのは、担当ではない承認者だけです。画面のボタンを隠すだけでなく、サーバー側でも毎回確かめます。</p></li>
+    <li><h3>同時に操作しても、先の変更が消えない</h3><p>先に別の更新があれば保存を止めて知らせ、入力した文章は画面に残します。</p></li>
+    <li><h3>指摘が増えても、SQLの回数が増えない</h3><p>一覧に必要な情報を、1回のSQLでまとめて取得します。</p></li>
+  </ul>
+</div></section>
+
+<section class="band" id="ai"><div class="in">
+  <h2>AIの使い方</h2>
+  <p class="lead">抽象的な設計は自分で行い、具体的な作業にAI（Claude Code）を積極的に利用しています。</p>
+  <div class="ai">
+    <div><h3>自分で決めたこと</h3><ul><li>学習の目的と流れ</li><li>研修で使う技術スタックとツール</li><li>つまずきやすく、重点的に説明する箇所</li><li>説明の粒度と、1日の学習量の目安</li></ul></div>
+    <div class="it"><h3>AIに任せたこと</h3><ul><li>スライドと手順書の下書き</li><li>サンプルコードの作成</li><li>第4週のコードの動作確認</li></ul></div>
+  </div>
+  <div class="dev"><h3>開発では、AIへの指示を仕組みにする</h3>
+  <p>自社Webサイトの開発で、AIに任せる作業の進め方を整えました。<br>生成されたアウトプットは、必ず自分でレビューしています。</p>
+  <dl>
+    <div><dt>誰が指示しても、同じ品質に</dt><dd>設計方針と規約をCLAUDE.mdに、定型作業をSkillsにまとめました。作業者やプロンプトが変わっても、アウトプットの品質が一定になるようにしています。</dd></div>
+    <div><dt>実装からテストまでを自動化</dt><dd>実装からテストまでの一連の作業をAIに自動で行わせ、工数を削減しました。手順を固定することで、作業者の経験や進め方の違いといった外部要因に、品質が左右されないようにしています。</dd></div>
+  </dl></div>
+</div></section>
+
+<section class="band prof" id="profile"><div class="in">
+  <h2>実績</h2>
+  <dl class="facts">
+    <div><dt>職業訓練校で10〜20名のクラスを担当し、カリキュラムと教材を制作。就職以外の自己都合による退校者は1名のみ</dt><dd>主任講師</dd></div>
+    <div><dt>3名チームで、画像処理システム（Win、Python）と外壁傷自動検知アプリ（Win、C#（WPF））を開発</dt><dd>開発リーダー</dd></div>
+  </dl>
+  <h2 class="sub">経歴</h2>
+  <ul class="rows">
+    <li><h3>システム開発会社</h3><div><p>2023年8月〜</p><p>開発チームのリーダー、自社Webサイトの設計・開発・運用、社内IT教育、QAを担当</p></div></li>
+    <li><h3>IT教育会社</h3><div><p>2021年1月〜2023年7月</p><p>職業訓練校の主任講師として新しいカリキュラムを提案し、教材一式を制作・運用</p></div></li>
+    <li><h3>地方公務員</h3><div><p>2018年4月〜2020年8月</p><p>国民健康保険に関する行政業務と、関係各所と連携した広報番組の企画・制作を担当</p></div></li>
+  </ul>
+  <h2 class="sub">スキル</h2>
+  <ul class="rows">
+    <li><h3>資格</h3><p>Oracle Certified Java Programmer, Gold SE 11<br>Oracle Certified Java Programmer, Silver SE 11</p></li>
+    <li><h3>言語</h3><p>Java、C、C#、C++、Python、HTML / CSS / JavaScript</p></li>
+    <li><h3>環境・ツール</h3><p>Spring Boot、MySQL、Docker、Git、Figma、Claude Code</p></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="in"><p>詳しい経歴と連絡先は、応募書類をご覧ください。</p><a href="https://github.com/taisei-yamashita-bz">GitHub</a></div></footer>
+</body>
+</html>

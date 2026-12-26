@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot 研修カレンダー</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 研修の3期を見出しにして、週ごとの行に5日分のマスを並べる時間割型 */
+:root {
+  --bg: #F4F5F1;
+  --surface: #FDFDFB;
+  --ink: #172033;
+  --muted: #566070;
+  --line: #DADDD5;
+  --p1: #35588F;
+  --p2: #2E7350;
+  --p3: #A0520F;
+  --p1-tint: #E6ECF5;
+  --p2-tint: #E3EFE7;
+  --p3-tint: #F6E9DD;
+  --today: #C4462B;
+  --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151D; --surface: #18202B; --ink: #E7EBF0; --muted: #9AA5B3; --line: #2A3442;
+    --p1: #86A8DE; --p2: #74C49A; --p3: #E59E61;
+    --p1-tint: #1C283B; --p2-tint: #18302A; --p3-tint: #36261A; --today: #F07A5E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151D; --surface: #18202B; --ink: #E7EBF0; --muted: #9AA5B3; --line: #2A3442;
+  --p1: #86A8DE; --p2: #74C49A; --p3: #E59E61;
+  --p1-tint: #1C283B; --p2-tint: #18302A; --p3-tint: #36261A; --today: #F07A5E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Header */
+.head { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--p2); }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; line-height: 1.2; }
+.lead { color: var(--muted); max-width: 60ch; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+}
+.stat { background: var(--surface); padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat dt { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+.stat dd { margin: 0; font-size: 20px; font-weight: 600; }
+
+/* Controls */
+.controls {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 16px 20px;
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; }
+.field input {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  min-width: 0;
+}
+.field input:focus-visible, button:focus-visible { outline: 2px solid var(--p2); outline-offset: 2px; }
+.hint { font-size: 12px; color: var(--muted); }
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+.controls .note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.controls .note strong { color: var(--ink); font-weight: 500; }
+
+/* Phase strip */
+.strip { display: flex; flex-direction: column; gap: 10px; }
+.strip h2 { font-size: 17px; }
+.strip-scroll { overflow-x: auto; }
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(44px, 1fr));
+  gap: 4px;
+  min-width: 600px;
+}
+.band {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.band span { font-weight: 400; color: var(--muted); margin-left: 8px; }
+.band[data-p="1"] { grid-column: 1 / 4; background: var(--p1-tint); }
+.band[data-p="2"] { grid-column: 4 / 10; background: var(--p2-tint); }
+.band[data-p="3"] { grid-column: 10 / 14; background: var(--p3-tint); }
+.wk-cell {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 0;
+  border-top: 3px solid var(--line);
+  color: var(--muted);
+}
+.wk-cell[data-p="1"] { border-top-color: var(--p1); }
+.wk-cell[data-p="2"] { border-top-color: var(--p2); }
+.wk-cell[data-p="3"] { border-top-color: var(--p3); }
+.wk-cell .d { display: block; font-size: 11px; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.legend { --pc: var(--p3); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Phase sections */
+.phase { display: flex; flex-direction: column; gap: 14px; }
+.phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.phase-head h2 { font-size: 22px; display: inline-flex; align-items: center; gap: 10px; }
+.phase-head h2::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--pc); }
+.phase-head p { color: var(--muted); font-size: 14px; }
+.phase[data-p="1"] { --pc: var(--p1); --pt: var(--p1-tint); }
+.phase[data-p="2"] { --pc: var(--p2); --pt: var(--p2-tint); }
+.phase[data-p="3"] { --pc: var(--p3); --pt: var(--p3-tint); }
+
+.week {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.week-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.week-no { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--pc); }
+.week-info h3 { font-size: 17px; line-height: 1.4; }
+.range { font-size: 13px; color: var(--muted); }
+.badge {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pc);
+  color: var(--pc);
+}
+.days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pt);
+  min-width: 0;
+}
+.day-top { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }
+.day-top .date { color: var(--ink); font-weight: 600; }
+.day .theme { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.day.is-today { outline: 2px solid var(--today); outline-offset: -2px; }
+.today-tag { font-size: 11px; font-weight: 700; color: var(--today); }
+.kind {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.kind[data-k="rev"] { border-color: var(--muted); }
+.kind[data-k="ex"], .kind[data-k="team"] { border-color: var(--pc); color: var(--pc); }
+.kind[data-k="pres"] { background: var(--pc); border-color: var(--pc); color: var(--surface); }
+
+.foot { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .week { grid-template-columns: minmax(0, 1fr); }
+  .days { grid-template-columns: minmax(0, 1fr); }
+  .day { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  .day-top { flex-direction: column; gap: 0; width: 86px; flex: none; }
+  .day .theme { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .day { transition: background-color .2s ease; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="head">
+    <p class="eyebrow">SPRING BOOT 新人研修</p>
+    <h1>研修カレンダー</h1>
+    <p class="lead">3か月・13週の流れを1日単位で示したカレンダーです。開始日と休日を入れると、土日と休日を除いて各日の日付を計算します。架空の新人研修を想定して、個人で作成した教材サンプルです。</p>
+    <dl class="stats" aria-live="polite">
+      <div class="stat"><dt>開始日</dt><dd class="mono" id="s-start">—</dd></div>
+      <div class="stat"><dt>修了日</dt><dd class="mono" id="s-end">—</dd></div>
+      <div class="stat"><dt>研修日数</dt><dd class="mono" id="s-days">65日</dd></div>
+      <div class="stat"><dt>研修時間（1日6時間）</dt><dd class="mono" id="s-hours">390時間</dd></div>
+    </dl>
+  </header>
+
+  <form class="controls" id="controls">
+    <div class="field">
+      <label for="start">研修の開始日</label>
+      <input type="date" id="start" required>
+    </div>
+    <div class="field">
+      <label for="holidays">休日（研修をしない平日）</label>
+      <input type="text" id="holidays" autocomplete="off" spellcheck="false">
+      <span class="hint">YYYY-MM-DD をカンマ区切りで入力。祝日や社内行事の日など。</span>
+    </div>
+    <button type="button" id="reset">例に戻す</button>
+    <p class="note" id="note"></p>
+  </form>
+
+  <section class="strip" aria-labelledby="strip-title">
+    <h2 id="strip-title">全体の流れ</h2>
+    <div class="strip-scroll">
+      <div class="strip-grid" id="strip"></div>
+    </div>
+    <div class="legend" aria-label="日の種類">
+      <span><span class="kind" data-k="lec">講義・ハンズオン</span></span>
+      <span><span class="kind" data-k="rev">振り返り</span></span>
+      <span><span class="kind" data-k="ex">個人演習</span></span>
+      <span><span class="kind" data-k="team">チーム開発</span></span>
+      <span><span class="kind" data-k="pres">発表</span></span>
+    </div>
+  </section>
+
+  <div id="phases" style="display:flex;flex-direction:column;gap:40px"></div>
+
+  <footer class="foot">
+    <p>JDK 21 と VS Code の導入は基礎編で行うため、この研修には含みません。</p>
+    <p>教材は第1〜4週まで作成済みです。第5週以降の日ごとのテーマは計画で、教材の作成に合わせて見直します。</p>
+    <p>開始日と休日の入力内容は、このブラウザにだけ保存されます。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var PHASES = [
+    { p: 1, name: '第1期 土台', sub: '第1〜3週 ・ Webの仕組み、開発環境、SQL' },
+    { p: 2, name: '第2期 Spring Boot', sub: '第4〜9週 ・ MVC、DI、MyBatis で Todo の CRUD と品質' },
+    { p: 3, name: '第3期 実践', sub: '第10〜13週 ・ 個人演習、チーム開発、成果発表' }
+  ];
+  var WEEKS = [
+    { p: 1, title: 'Webの基礎と開発環境構築', ready: true, days: [
+      ['オリエン、Webの仕組み', 'lec'], ['Git と GitHub', 'lec'], ['PostgreSQL のインストールと接続', 'lec'], ['HTML とフォームの基礎', 'lec'], ['総合確認と振り返り', 'rev'] ] },
+    { p: 1, title: 'SQL の基礎', ready: true, days: [
+      ['データベースとテーブル、SELECT', 'lec'], ['WHERE・ORDER BY・LIMIT', 'lec'], ['INSERT・UPDATE・DELETE', 'lec'], ['集計（COUNT・SUM・GROUP BY）', 'lec'], ['SQL 演習と振り返り', 'rev'] ] },
+    { p: 1, title: 'SQL 応用とテーブル設計', ready: true, days: [
+      ['JOIN', 'lec'], ['サブクエリ', 'lec'], ['主キー・外部キー・制約', 'lec'], ['正規化', 'lec'], ['Todo テーブルの設計と振り返り', 'rev'] ] },
+    { p: 2, title: 'Spring Boot 入門', ready: true, days: [
+      ['Spring Boot 拡張機能の導入、Spring Initializr', 'lec'], ['Gradle と依存関係、プロジェクト構成', 'lec'], ['MVC モデルと Controller', 'lec'], ['Thymeleaf', 'lec'], ['Lombok、演習と振り返り', 'rev'] ] },
+    { p: 2, title: 'DI と Bean', days: [
+      ['依存性とは（new で作る問題）', 'lec'], ['依存性の注入と DI コンテナ', 'lec'], ['Bean とコンポーネントスキャン', 'lec'], ['インジェクションとレイヤー構成', 'lec'], ['演習と振り返り', 'rev'] ] },
+    { p: 2, title: 'MyBatis で DB に接続', days: [
+      ['DB 接続の設定', 'lec'], ['MyBatis と Mapper（アノテーション）', 'lec'], ['Mapper XML', 'lec'], ['Todo の一覧表示', 'lec'], ['Todo の詳細表示と振り返り', 'rev'] ] },
+    { p: 2, title: 'CRUD とバリデーション', days: [
+      ['登録フォーム', 'lec'], ['登録処理と PRG パターン', 'lec'], ['更新と削除', 'lec'], ['バリデーション', 'lec'], ['エラーメッセージの表示と振り返り', 'rev'] ] },
+    { p: 2, title: '例外処理・ログ・AOP', days: [
+      ['例外処理とエラーページ', 'lec'], ['ログ', 'lec'], ['アスペクト指向プログラミングの考え方', 'lec'], ['AOP の実装（ログのアスペクト）', 'lec'], ['トランザクションと振り返り', 'rev'] ] },
+    { p: 2, title: 'テスト', days: [
+      ['JUnit 5', 'lec'], ['Mockito と Service のテスト', 'lec'], ['Controller のテスト', 'lec'], ['Mapper のテスト', 'lec'], ['第2期のまとめと振り返り', 'rev'] ] },
+    { p: 3, title: '個人総合演習', days: [
+      ['要件の確認と設計', 'ex'], ['機能追加の実装', 'ex'], ['機能追加の実装', 'ex'], ['実装とテスト', 'ex'], ['個人発表とコードレビュー', 'pres'] ] },
+    { p: 3, title: 'チーム開発 ①', days: [
+      ['チーム結成と要件定義', 'team'], ['画面とテーブルの設計', 'team'], ['タスク分割とブランチ運用', 'team'], ['実装', 'team'], ['実装と週の振り返り', 'team'] ] },
+    { p: 3, title: 'チーム開発 ②', days: [
+      ['実装とプルリクエスト', 'team'], ['実装とコードレビュー', 'team'], ['実装', 'team'], ['実装', 'team'], ['中間レビュー', 'pres'] ] },
+    { p: 3, title: '仕上げと成果発表', days: [
+      ['テストと不具合修正', 'team'], ['テストと不具合修正', 'team'], ['発表の準備', 'team'], ['成果発表会', 'pres'], ['研修の振り返りと修了', 'rev'] ] }
+  ];
+  var KIND = { lec: '講義・ハンズオン', rev: '振り返り', ex: '個人演習', team: 'チーム開発', pres: '発表' };
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var EXAMPLE_START = '2027-04-05';
+  var EXAMPLE_HOLIDAYS = '2027-04-29, 2027-05-03, 2027-05-04, 2027-05-05';
+  var KEY = 'training-calendar-v1';
+
+  var startEl = document.getElementById('start');
+  var holEl = document.getElementById('holidays');
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((s || '').trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d) ? null : d;
+  }
+  function key(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function short(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+  function full(d) { return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function schedule(start, holidaySet) {
+    var dates = [], skipped = [];
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var guard = 0;
+    while (dates.length < 65 && guard < 400) {
+      var wd = d.getDay();
+      if (wd !== 0 && wd !== 6) {
+        if (holidaySet[key(d)]) skipped.push(new Date(d)); else dates.push(new Date(d));
+      }
+      d.setDate(d.getDate() + 1);
+      guard++;
+    }
+    return { dates: dates, skipped: skipped };
+  }
+
+  function render() {
+    var start = parseDate(startEl.value) || parseDate(EXAMPLE_START);
+    var hs = {}, bad = [];
+    holEl.value.split(/[\s,、]+/).forEach(function (t) {
+      if (!t) return;
+      var d = parseDate(t);
+      if (d) hs[key(d)] = true; else bad.push(t);
+    });
+    var r = schedule(start, hs);
+    var dates = r.dates;
+    var today = key(new Date());
+
+    document.getElementById('s-start').textContent = full(dates[0]);
+    document.getElementById('s-end').textContent = full(dates[dates.length - 1]);
+
+    var note = '土日と休日を除いて数えています。';
+    if (start.getDay() !== 1) note += ' 開始日が月曜日ではないため、週の区切りが曜日とずれます。';
+    if (r.skipped.length) note += ' 除いた休日：<strong>' + r.skipped.map(short).join('、') + '</strong>';
+    if (bad.length) note += ' 読み取れなかった入力：<strong>' + esc(bad.join('、')) + '</strong>（YYYY-MM-DD の形で入力してください）';
+    if (startEl.value === EXAMPLE_START && holEl.value === EXAMPLE_HOLIDAYS) note += ' 開始日と休日は例です。実際の日程に変更してください。';
+    document.getElementById('note').innerHTML = note;
+
+    var strip = '';
+    PHASES.forEach(function (ph) {
+      strip += '<div class="band" data-p="' + ph.p + '">' + esc(ph.name) + '</div>';
+    });
+    WEEKS.forEach(function (w, i) {
+      strip += '<div class="wk-cell" data-p="' + w.p + '">' + (i + 1) + '週<span class="d">' + (dates[i * 5].getMonth() + 1) + '/' + dates[i * 5].getDate() + '〜</span></div>';
+    });
+    document.getElementById('strip').innerHTML = strip;
+
+    var html = '';
+    PHASES.forEach(function (ph) {
+      html += '<section class="phase" data-p="' + ph.p + '"><div class="phase-head"><h2>' + esc(ph.name) + '</h2><p>' + esc(ph.sub) + '</p></div>';
+      WEEKS.forEach(function (w, i) {
+        if (w.p !== ph.p) return;
+        var first = dates[i * 5], last = dates[i * 5 + 4];
+        html += '<article class="week" aria-labelledby="w' + (i + 1) + '">';
+        html += '<div class="week-info"><span class="week-no">第' + (i + 1) + '週</span><h3 id="w' + (i + 1) + '">' + esc(w.title) + '</h3>';
+        html += '<p class="range mono">' + short(first) + ' 〜 ' + short(last) + '</p>';
+        if (w.ready) html += '<span class="badge">教材作成済み</span>';
+        html += '</div><ol class="days">';
+        w.days.forEach(function (dy, j) {
+          var n = i * 5 + j, d = dates[n], isToday = key(d) === today;
+          html += '<li class="day' + (isToday ? ' is-today' : '') + '">';
+          html += '<div class="day-top"><span class="date mono">' + short(d) + '</span><span class="mono">Day ' + String(n + 1).padStart(2, '0') + '</span></div>';
+          html += '<span class="theme">' + esc(dy[0]) + '</span>';
+          if (dy[1] !== 'lec') html += '<span class="kind" data-k="' + dy[1] + '">' + KIND[dy[1]] + '</span>';
+          if (isToday) html += '<span class="today-tag">今日</span>';
+          html += '</li>';
+        });
+        html += '</ol></article>';
+      });
+      html += '</section>';
+    });
+    document.getElementById('phases').innerHTML = html;
+
+    try { localStorage.setItem(KEY, JSON.stringify({ start: startEl.value, holidays: holEl.value })); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+  startEl.value = (saved && saved.start) || EXAMPLE_START;
+  holEl.value = saved && typeof saved.holidays === 'string' ? saved.holidays : EXAMPLE_HOLIDAYS;
+
+  startEl.addEventListener('change', render);
+  startEl.addEventListener('input', render);
+  holEl.addEventListener('input', render);
+  document.getElementById('controls').addEventListener('submit', function (e) { e.preventDefault(); });
+  document.getElementById('reset').addEventListener('click', function () {
+    startEl.value = EXAMPLE_START;
+    holEl.value = EXAMPLE_HOLIDAYS;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
