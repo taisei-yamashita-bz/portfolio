@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="「なぜ必要か」を考え、設計から品質を作り込むエンジニア、山下大成のポートフォリオです。Spring Boot 新人研修の教材サンプルと、Java／Spring Bootで開発したアプリを掲載しています。">
+<meta name="description" content="「なぜ必要か」を考え、設計から品質を作り込むエンジニア、山下大成のポートフォリオです。Spring Boot 新人研修の教材サンプルと、Java／Spring BootとReactで開発したアプリを掲載しています。">
 <style>
 :root{color-scheme:light;--ink:#1f2a36;--sub:#55616e;--line:#d9dfe5;--navy:#143864;--sky:#e4ecf5;--green:#004526;--mint:#e1ece5;--main:var(--navy);--h3:22px;--h4:18px;--small:15px;--gap:clamp(40px,5vw,64px);--side:max(24px,6vw,calc((100% - 1120px)/2))}
 *{box-sizing:border-box;min-width:0}
@@ -61,6 +61,7 @@ h1{font-size:clamp(27px,5.4vw,76px);line-height:1.35;color:var(--navy);letter-sp
 .btn{display:inline-block;margin-top:36px;background:#fff;color:var(--green);font-weight:700;padding:10px 28px;text-decoration:none}.btn:hover{text-decoration:underline}
 .app>div{padding-bottom:clamp(48px,5vw,72px)}.shot{align-self:end;margin-bottom:-120px;box-shadow:0 24px 60px rgba(0,30,16,.35)}.shot a{display:block}
 #points{--main:var(--green);background:var(--mint);padding-top:calc(120px + clamp(56px,6vw,88px));padding-bottom:clamp(72px,8vw,112px)}
+#react{--main:var(--green)}#react .app{align-items:center}#react .app>div{padding-bottom:0}#react .lead{margin-top:24px}#react dd,#react .note{color:#48584f}#react .btn{background:var(--green);color:#fff;margin-right:24px}#react .code{display:inline-block;margin-top:20px;font-weight:700;color:var(--green)}#react .note{margin-top:16px;font-size:var(--small)}#react figure{border:1px solid var(--line)}
 .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(32px,4vw,56px)}
 .pts h3{color:var(--green)}.pts p{margin-top:12px;color:#48584f}
 .ai{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);margin-top:var(--gap)}
@@ -88,7 +89,7 @@ footer{background:var(--navy);color:#dbe7f3;padding:56px var(--side)}footer a{co
   </div>
   <div class="split">
     <a href="#materials"><div><strong>教える</strong><span>Spring Boot研修の教材と、指導の考え方</span></div><img src="images/thumb-slides.webp" width="960" height="600" alt=""></a>
-    <a href="#app"><div><strong>作る</strong><span>Java／Spring Bootで開発したアプリ</span></div><img src="images/app-detail.webp" width="943" height="1001" alt=""></a>
+    <a href="#app"><div><strong>作る</strong><span>Java／Spring BootとReactで開発したアプリ</span></div><img src="images/app-detail.webp" width="943" height="1001" alt=""></a>
   </div>
 </header>
 <main>
@@ -157,6 +158,21 @@ footer{background:var(--navy);color:#dbe7f3;padding:56px var(--side)}footer a{co
   </ul>
 </div></section>
 
+<section class="band" id="react"><div class="in app">
+  <div>
+    <h2>同じ業務ルールを、Reactでも</h2>
+    <p class="lead">Java版との違いを学ぶために、TypeScriptとReactで作りました。利用者を切り替えると、役割と状態に応じて、できる操作が変わります。</p>
+    <dl>
+      <dt>技術</dt><dd>TypeScript、React、Vite、Vitest、GitHub Actions</dd>
+      <dt>分担</dt><dd>要件の決定、状態と権限のルールの実装（AIのヒントと説明を受けながら）、動作確認は自分で行い、設計書の下書き、画面とそのほかの処理、テストの下書きはAIに任せました。</dd>
+    </dl>
+    <a class="btn" href="https://taisei-yamashita-bz.github.io/review-tracker-web/">アプリを触ってみる</a>
+    <a class="code" href="https://github.com/taisei-yamashita-bz/review-tracker-web#readme">GitHubでコードを見る</a>
+    <p class="note">ログインは不要です。データはすべて架空です。</p>
+  </div>
+  <figure><a href="https://taisei-yamashita-bz.github.io/review-tracker-web/"><img src="images/app-react.webp" width="1200" height="1080" alt="React版の指摘一覧の画面。状態と期限が色分けされている。データは架空のもの（押すとアプリを開く）"></a></figure>
+</div></section>
+
 <section class="band" id="ai"><div class="in">
   <h2>AIの使い方</h2>
   <p class="lead">抽象的な設計は自分で行い、具体的な作業にAI（Claude Code）を積極的に利用しています。</p>
@@ -187,8 +203,8 @@ footer{background:var(--navy);color:#dbe7f3;padding:56px var(--side)}footer a{co
   <h2 class="sub">スキル</h2>
   <ul class="rows">
     <li><h3>資格</h3><p>Oracle Certified Java Programmer, Gold SE 11<br>Oracle Certified Java Programmer, Silver SE 11</p></li>
-    <li><h3>言語</h3><p>Java、C、C#、C++、Python、HTML / CSS / JavaScript</p></li>
-    <li><h3>環境・ツール</h3><p>Spring Boot、MySQL、Docker、Git、Figma、Claude Code</p></li>
+    <li><h3>言語</h3><p>Java、C、C#、C++、Python、HTML / CSS / JavaScript、TypeScript（個人開発）</p></li>
+    <li><h3>環境・ツール</h3><p>Spring Boot、React（個人開発）、MySQL、Docker、Git、Figma、Claude Code</p></li>
   </ul>
 </div></section>
 </main>
